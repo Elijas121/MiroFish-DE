@@ -194,7 +194,8 @@ class OasisProfileGenerator:
         
         self.client = OpenAI(
             api_key=self.api_key,
-            base_url=self.base_url
+            base_url=self.base_url,
+            max_retries=Config.LLM_MAX_RETRIES
         )
         
         # Zep-Client für Retrieval-Kontextanreicherung
@@ -324,7 +325,7 @@ class OasisProfileGenerator:
             for attempt in range(max_retries):
                 try:
                     return self.zep_client.graph.search(
-                        query=comprehensive_query,
+                        query=comprehensive_query[:400],  # Zep max query length
                         graph_id=self.graph_id,
                         limit=30,
                         scope="edges",
@@ -349,7 +350,7 @@ class OasisProfileGenerator:
             for attempt in range(max_retries):
                 try:
                     return self.zep_client.graph.search(
-                        query=comprehensive_query,
+                        query=comprehensive_query[:400],  # Zep max query length
                         graph_id=self.graph_id,
                         limit=20,
                         scope="nodes",
@@ -951,6 +952,7 @@ Wichtig:
         print(f"{'='*60}\n")
         
         # Thread-Pool für parallele Ausführung verwenden
+        parallel_count = max(1, min(parallel_count, Config.LLM_MAX_CONCURRENCY))
         with concurrent.futures.ThreadPoolExecutor(max_workers=parallel_count) as executor:
             # Alle Tasks übermitteln
             future_to_entity = {

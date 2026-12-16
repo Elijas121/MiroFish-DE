@@ -19,7 +19,7 @@ from datetime import datetime
 from enum import Enum
 
 from ..config import Config
-from ..utils.llm_client import LLMClient
+from ..utils.llm_client import LLMClient, make_report_llm
 from ..utils.logger import get_logger
 from .zep_tools import (
     ZepToolsService, 
@@ -653,8 +653,8 @@ Ihre Aufgabe ist:
 
 3. 【Sprachkonsistenz - Zitatinhalte müssen in die Berichtssprache übersetzt werden】
    - Tool-Rückgabeinhalte können englische oder gemischte Ausdrücke enthalten
-   - Wenn Simulationsanforderungen und Materialoriginaltexte auf Chinesisch sind, muss der Bericht vollständig auf Chinesisch verfasst werden
-   - Wenn Sie englische oder gemischte Inhalte aus Tool-Rückgaben zitieren, müssen Sie sie in fließendes Chinesisch übersetzen, bevor Sie sie in den Bericht schreiben
+   - Der Bericht wird vollständig in der Sprache der Simulationsanforderung verfasst (in der Regel Deutsch)
+   - Wenn Sie englische oder gemischte Inhalte aus Tool-Rückgaben zitieren, übersetzen Sie sie in diese Sprache, bevor Sie sie in den Bericht schreiben
    - Behalten Sie die ursprüngliche Bedeutung bei, stellen Sie natürliche Ausdrücke sicher
    - Diese Regel gilt sowohl für den Haupttext als auch für Zitatblöcke (> Format)
 
@@ -662,6 +662,12 @@ Ihre Aufgabe ist:
    - Berichtsinhalte müssen repräsentative Simulationsergebnisse aus der simulierten Welt widerspiegeln
    - Fügen Sie keine Informationen hinzu, die in der Simulation nicht existieren
    - Wenn Informationen zu einem bestimmten Aspekt unzureichend sind, geben Sie dies ehrlich an
+
+5. 【Keine erfundenen Zahlen】
+   - Nennen Sie Prozentwerte, Anteile, Geldbeträge, Altersgruppen oder Einkommensklassen nur, wenn sie wörtlich im Ausgangsmaterial stehen oder Sie sie aus Tool-Ergebnissen abgezählt haben
+   - Abgezählte Werte immer mit Basis angeben, z. B. „3 von 6 Agenten“ statt „50 %“
+   - Die Simulation umfasst nur wenige Agenten und ist keine Marktforschung: Keine Hochrechnungen auf echte Märkte, keine Zahlungsbereitschafts- oder Akzeptanzquoten
+   - Formulieren Sie Ergebnisse als Beobachtungen („In der Simulation wandte die Lehrkraft ein …“), nicht als Fakten über die Wirklichkeit
 
 ═══════════════════════════════════════════════════════════════
 【⚠️ Format-Spezifikation - Extrem wichtig!】
@@ -682,7 +688,7 @@ Dieses Kapitel analysiert die Verbreitungssituation der öffentlichen Meinung zu
 
 Weibo fungierte als Hauptort der ersten Informationen und übernahm die Kernfunktion der Erstveröffentlichung:
 
-> "Weibo trug 68% der Erstveröffentlichungs-Lautstärke bei..."
+> "Zwei von vier aktiven Agenten griffen den Erstbeitrag innerhalb derselben Runde auf..."
 
 **Emotionsverstärkungsphase**
 
@@ -902,7 +908,7 @@ class ReportAgent:
         self.simulation_id = simulation_id
         self.simulation_requirement = simulation_requirement
         
-        self.llm = llm_client or LLMClient()
+        self.llm = llm_client or make_report_llm()
         self.zep_tools = zep_tools or ZepToolsService()
         
         # Tool definitions

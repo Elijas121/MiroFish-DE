@@ -15,6 +15,9 @@ from ...utils.zep_paging import fetch_all_nodes, fetch_all_edges
 
 logger = get_logger('mirofish.memory.zep')
 
+# Zep rejects search queries longer than 400 characters (HTTP 400)
+ZEP_MAX_QUERY_CHARS = 400
+
 class ZepMemoryProvider(MemoryProvider):
     """Memory-Provider für Zep Cloud"""
     
@@ -116,7 +119,7 @@ class ZepMemoryProvider(MemoryProvider):
         try:
             search_results = self.client.graph.search(
                 graph_id=graph_id,
-                query=query,
+                query=query[:ZEP_MAX_QUERY_CHARS],
                 limit=limit,
                 scope=scope
             )

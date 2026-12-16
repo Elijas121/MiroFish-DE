@@ -118,6 +118,8 @@ def setup_oasis_logging(log_dir: str):
 try:
     from camel.models import ModelFactory
     from camel.types import ModelPlatformType
+    import llm_compat
+    llm_compat.apply()
     import oasis
     from oasis import (
         ActionType,
@@ -457,6 +459,7 @@ class TwitterSimulationRunner:
         return ModelFactory.create(
             model_platform=ModelPlatformType.OPENAI,
             model_type=llm_model,
+            max_retries=int(os.environ.get("LLM_MAX_RETRIES", "3")),
         )
     
     def _get_active_agents_for_round(
@@ -593,7 +596,7 @@ class TwitterSimulationRunner:
             agent_graph=self.agent_graph,
             platform=oasis.DefaultPlatformType.TWITTER,
             database_path=db_path,
-            semaphore=30,  # 限制最大并发 LLM 请求数，防止 API 过载
+            semaphore=int(os.environ.get("LLM_MAX_CONCURRENCY", "30")),  # 限制最大并发 LLM 请求数，防止 API 过载
         )
         
         await self.env.reset()

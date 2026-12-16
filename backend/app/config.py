@@ -39,6 +39,20 @@ class Config:
     LLM_BASE_URL = os.environ.get('LLM_BASE_URL', 'https://api.openai.com/v1')
     LLM_MODEL_NAME = os.environ.get('LLM_MODEL_NAME', 'gpt-4o-mini')
     
+    # Rate-limit tuning (e.g. Mistral free tier: 1 request/second)
+    LLM_MAX_RETRIES = int(os.environ.get('LLM_MAX_RETRIES', '3'))
+    LLM_MAX_CONCURRENCY = int(os.environ.get('LLM_MAX_CONCURRENCY', '30'))
+    
+    # Optional: stronger model for the report agent (few, demanding calls).
+    # Empty key = use the main LLM above.
+    REPORT_LLM_API_KEY = os.environ.get('REPORT_LLM_API_KEY', '')
+    REPORT_LLM_BASE_URL = os.environ.get('REPORT_LLM_BASE_URL', '')
+    REPORT_LLM_MODEL_NAME = os.environ.get('REPORT_LLM_MODEL_NAME', '')
+    REPORT_LLM_REASONING_EFFORT = os.environ.get('REPORT_LLM_REASONING_EFFORT', '')
+    
+    # Agent interviews in the report run through the rate-limited LLM
+    INTERVIEW_TIMEOUT = float(os.environ.get('INTERVIEW_TIMEOUT', '900'))
+    
     # Lokale LLM-Konfiguration (für LM Studio/Ollama)
     LOCAL_LLM_BASE_URL = os.environ.get('LOCAL_LLM_BASE_URL', 'http://localhost:1234/v1')
     LOCAL_LLM_MODEL_NAME = os.environ.get('LOCAL_LLM_MODEL_NAME', 'whiterabbitneo-2.5-qwen-2.5-coder-7b')
