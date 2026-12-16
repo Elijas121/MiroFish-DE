@@ -8,7 +8,6 @@ import json
 import re
 from datetime import datetime
 from typing import Dict, Any, List, Optional
-from dataclasses import asdict
 
 from .base import MemoryProvider, MemoryNode, MemoryEdge, MemorySearchResult
 from ...config import Config

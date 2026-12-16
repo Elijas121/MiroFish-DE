@@ -53,3 +53,28 @@ dev = [
 
 [tool.hatch.build.targets.wheel]
 packages = ["app"]
+
+[tool.ruff]
+target-version = "py311"
+extend-exclude = ["log", "logs", "uploads"]
+
+[tool.ruff.lint]
+# pycodestyle errors, pyflakes and bugbear: rules that point at real bugs
+select = ["E4", "E7", "E9", "F", "B"]
+# Style only, not bugs: one-line ifs and single-letter names stay as upstream wrote them
+ignore = ["E701", "E741"]
+
+[tool.ruff.lint.per-file-ignores]
+# Simulation scripts extend sys.path before importing the app package
+"scripts/*" = ["E402"]
+# Warning filter must run before third-party imports
+"app/__init__.py" = ["E402"]
+
+[tool.bandit]
+exclude_dirs = ["log", "logs", "uploads", ".venv"]
+# B311: random only drives the simulated agents' behaviour, never security decisions
+skips = ["B311"]
+
+[tool.uv]
+# camel-ai imports mcp.server.FastMCP, which mcp 2.x removed
+constraint-dependencies = ["mcp<2"]

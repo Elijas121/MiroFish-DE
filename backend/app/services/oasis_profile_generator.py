@@ -20,7 +20,7 @@ from zep_cloud.client import Zep
 
 from ..config import Config
 from ..utils.logger import get_logger
-from .zep_entity_reader import EntityNode, ZepEntityReader
+from .zep_entity_reader import EntityNode
 
 logger = get_logger('mirofish.oasis_profile')
 
@@ -311,7 +311,7 @@ class OasisProfileGenerator:
         
         # graph_id ist für die Suche erforderlich
         if not self.graph_id:
-            logger.debug(f"Überspringe Zep-Retrieval: graph_id nicht gesetzt")
+            logger.debug("Überspringe Zep-Retrieval: graph_id nicht gesetzt")
             return results
         
         comprehensive_query = f"Alle Informationen, Aktivitäten, Ereignisse, Beziehungen und Hintergründe über {entity_name}"
@@ -319,7 +319,6 @@ class OasisProfileGenerator:
         def search_edges():
             """Suche nach Edges (Fakten/Beziehungen) - mit Retry-Mechanismus"""
             max_retries = 3
-            last_exception = None
             delay = 2.0
             
             for attempt in range(max_retries):
@@ -332,7 +331,6 @@ class OasisProfileGenerator:
                         reranker="rrf"
                     )
                 except Exception as e:
-                    last_exception = e
                     if attempt < max_retries - 1:
                         logger.debug(f"Zep Edge-Suche Versuch {attempt + 1} fehlgeschlagen: {str(e)[:80]}, wiederhole...")
                         time.sleep(delay)
@@ -344,7 +342,6 @@ class OasisProfileGenerator:
         def search_nodes():
             """Suche nach Nodes (Entitätszusammenfassungen) - mit Retry-Mechanismus"""
             max_retries = 3
-            last_exception = None
             delay = 2.0
             
             for attempt in range(max_retries):
@@ -357,7 +354,6 @@ class OasisProfileGenerator:
                         reranker="rrf"
                     )
                 except Exception as e:
-                    last_exception = e
                     if attempt < max_retries - 1:
                         logger.debug(f"Zep Node-Suche Versuch {attempt + 1} fehlgeschlagen: {str(e)[:80]}, wiederhole...")
                         time.sleep(delay)
@@ -582,7 +578,6 @@ class OasisProfileGenerator:
     
     def _fix_truncated_json(self, content: str) -> str:
         """Repariert abgeschnittenes JSON (durch max_tokens-Limit)"""
-        import re
         
         # Wenn JSON abgeschnitten wurde, versuche zu schließen
         content = content.strip()
@@ -633,7 +628,7 @@ class OasisProfileGenerator:
                 result = json.loads(json_str)
                 result["_fixed"] = True
                 return result
-            except json.JSONDecodeError as e:
+            except json.JSONDecodeError:
                 # 5. Wenn immer noch fehlschlägt, aggressivere Reparatur versuchen
                 try:
                     # Alle Steuerzeichen entfernen
@@ -643,7 +638,7 @@ class OasisProfileGenerator:
                     result = json.loads(json_str)
                     result["_fixed"] = True
                     return result
-                except:
+                except Exception:
                     pass
         
         # 6. Versuche, Teile der Informationen aus dem Inhalt zu extrahieren
@@ -655,7 +650,7 @@ class OasisProfileGenerator:
         
         # Wenn aussagekräftige Inhalte extrahiert wurden, als repariert markieren
         if bio_match or persona_match:
-            logger.info(f"Teilinformationen aus beschädigtem JSON extrahiert")
+            logger.info("Teilinformationen aus beschädigtem JSON extrahiert")
             return {
                 "bio": bio,
                 "persona": persona,
@@ -663,7 +658,7 @@ class OasisProfileGenerator:
             }
         
         # 7. Vollständiger Fehler, Basisstruktur zurückgeben
-        logger.warning(f"JSON-Reparatur fehlgeschlagen, gebe Basisstruktur zurück")
+        logger.warning("JSON-Reparatur fehlgeschlagen, gebe Basisstruktur zurück")
         return {
             "bio": entity_summary[:200] if entity_summary else f"{entity_type}: {entity_name}",
             "persona": entity_summary or f"{entity_name} ist ein {entity_type}."
@@ -797,7 +792,7 @@ Wichtig:
         
         elif entity_type_lower in ["publicfigure", "expert", "faculty"]:
             return {
-                "bio": f"Expert and thought leader in their field.",
+                "bio": "Expert and thought leader in their field.",
                 "persona": f"{entity_name} is a recognized {entity_type.lower()} who shares insights and opinions on important matters. They are known for their expertise and influence in public discourse.",
                 "age": random.randint(35, 60),
                 "gender": random.choice(["male", "female"]),
@@ -940,7 +935,7 @@ Wichtig:
                     user_name=self._generate_username(entity.name),
                     name=entity.name,
                     bio=f"{entity_type}: {entity.name}",
-                    persona=entity.summary or f"A participant in social discussions.",
+                    persona=entity.summary or "A participant in social discussions.",
                     source_entity_uuid=entity.uuid,
                     source_entity_type=entity_type,
                 )
@@ -1022,14 +1017,14 @@ Wichtig:
             f"[Generiert] {entity_name} ({entity_type})",
             f"{separator}",
             f"Benutzername: {profile.user_name}",
-            f"",
-            f"【Bio】",
+            "",
+            "【Bio】",
             f"{profile.bio}",
-            f"",
-            f"【Detailliertes Profil】",
+            "",
+            "【Detailliertes Profil】",
             f"{profile.persona}",
-            f"",
-            f"【Grundattribute】",
+            "",
+            "【Grundattribute】",
             f"Alter: {profile.age} | Geschlecht: {profile.gender} | MBTI: {profile.mbti}",
             f"Beruf: {profile.profession} | Land: {profile.country}",
             f"Interessenthemen: {topics_str}",

@@ -8,17 +8,14 @@ Kern-Retrieval-Tools (optimiert):
 3. QuickSearch (einfache Suche) - Schnelle Suche
 """
 
-import time
 import json
 from typing import Dict, Any, List, Optional
 from dataclasses import dataclass, field
 
-from zep_cloud.client import Zep
 
 from ..config import Config
 from ..utils.logger import get_logger
 from ..utils.llm_client import LLMClient, make_report_llm
-from ..utils.zep_paging import fetch_all_nodes, fetch_all_edges
 from .memory.factory import MemoryFactory
 
 logger = get_logger('mirofish.zep_tools')
@@ -178,10 +175,10 @@ class InsightForgeResult:
     def to_text(self) -> str:
         """In detailliertes Textformat konvertieren für LLM-Verständnis und Berichtszitate"""
         text_parts = [
-            f"## Zukunftsprognose-Tiefenanalyse",
+            "## Zukunftsprognose-Tiefenanalyse",
             f"Analysefrage: {self.query}",
             f"Prognoseszenario: {self.simulation_requirement}",
-            f"\n### Prognose-Datenstatistik",
+            "\n### Prognose-Datenstatistik",
             f"- Relevante Prognose-Fakten: {self.total_facts}",
             f"- Beteiligte Entitäten: {self.total_entities}",
             f"- Beziehungsketten: {self.total_relationships}"
@@ -189,19 +186,19 @@ class InsightForgeResult:
         
         # Sub-Probleme
         if self.sub_queries:
-            text_parts.append(f"\n### Analysierte Sub-Probleme")
+            text_parts.append("\n### Analysierte Sub-Probleme")
             for i, sq in enumerate(self.sub_queries, 1):
                 text_parts.append(f"{i}. {sq}")
         
         # Semantische Suchergebnisse
         if self.semantic_facts:
-            text_parts.append(f"\n### 【Wichtige Fakten】(Bitte zitieren Sie diese Originaltexte im Bericht)")
+            text_parts.append("\n### 【Wichtige Fakten】(Bitte zitieren Sie diese Originaltexte im Bericht)")
             for i, fact in enumerate(self.semantic_facts, 1):
                 text_parts.append(f"{i}. \"{fact}\"")
         
         # Entitäts-Einblicke
         if self.entity_insights:
-            text_parts.append(f"\n### 【Kernentitäten】")
+            text_parts.append("\n### 【Kernentitäten】")
             for entity in self.entity_insights:
                 text_parts.append(f"- **{entity.get('name', 'Unbekannt')}** ({entity.get('type', 'Entität')})")
                 if entity.get('summary'):
@@ -211,7 +208,7 @@ class InsightForgeResult:
         
         # Beziehungsketten
         if self.relationship_chains:
-            text_parts.append(f"\n### 【Beziehungsketten】")
+            text_parts.append("\n### 【Beziehungsketten】")
             for chain in self.relationship_chains:
                 text_parts.append(f"- {chain}")
         
@@ -257,9 +254,9 @@ class PanoramaResult:
     def to_text(self) -> str:
         """In Textformat konvertieren (vollständige Version, nicht abgeschnitten)"""
         text_parts = [
-            f"## Breitensuchergebnis (Zukunftspanorama-Ansicht)",
+            "## Breitensuchergebnis (Zukunftspanorama-Ansicht)",
             f"Anfrage: {self.query}",
-            f"\n### Statistiken",
+            "\n### Statistiken",
             f"- Gesamte Nodes: {self.total_nodes}",
             f"- Gesamte Edges: {self.total_edges}",
             f"- Aktuell gültige Fakten: {self.active_count}",
@@ -268,19 +265,19 @@ class PanoramaResult:
         
         # Aktuell gültige Fakten (vollständige Ausgabe, nicht abgeschnitten)
         if self.active_facts:
-            text_parts.append(f"\n### 【Aktuell gültige Fakten】(Simulationsergebnis-Originaltext)")
+            text_parts.append("\n### 【Aktuell gültige Fakten】(Simulationsergebnis-Originaltext)")
             for i, fact in enumerate(self.active_facts, 1):
                 text_parts.append(f"{i}. \"{fact}\"")
         
         # Historische/abgelaufene Fakten (vollständige Ausgabe, nicht abgeschnitten)
         if self.historical_facts:
-            text_parts.append(f"\n### 【Historische/abgelaufene Fakten】(Evolutionsprozess-Aufzeichnung)")
+            text_parts.append("\n### 【Historische/abgelaufene Fakten】(Evolutionsprozess-Aufzeichnung)")
             for i, fact in enumerate(self.historical_facts, 1):
                 text_parts.append(f"{i}. \"{fact}\"")
         
         # Wichtige Entitäten (vollständige Ausgabe, nicht abgeschnitten)
         if self.all_nodes:
-            text_parts.append(f"\n### 【Beteiligte Entitäten】")
+            text_parts.append("\n### 【Beteiligte Entitäten】")
             for node in self.all_nodes:
                 entity_type = next((l for l in node.labels if l not in ["Entity", "Node"]), "Entität")
                 text_parts.append(f"- **{node.name}** ({entity_type})")
@@ -558,7 +555,7 @@ class ZepToolsService:
                 # Nach Score sortieren
                 scored_edges.sort(key=lambda x: x[0], reverse=True)
                 
-                for score, edge in scored_edges[:limit]:
+                for _score, edge in scored_edges[:limit]:
                     if edge.fact:
                         facts.append(edge.fact)
                     edges_result.append({
@@ -580,7 +577,7 @@ class ZepToolsService:
                 
                 scored_nodes.sort(key=lambda x: x[0], reverse=True)
                 
-                for score, node in scored_nodes[:limit]:
+                for _score, node in scored_nodes[:limit]:
                     nodes_result.append({
                         "uuid": node.uuid,
                         "name": node.name,
@@ -1053,8 +1050,8 @@ JSON-Format der Sub-Problem-Liste zurückgeben."""
                 continue
             
             # Entitätsnamen zu Fakten hinzufügen
-            source_name = node_map.get(edge.source_node_uuid, NodeInfo('', '', [], '', {})).name or edge.source_node_uuid[:8]
-            target_name = node_map.get(edge.target_node_uuid, NodeInfo('', '', [], '', {})).name or edge.target_node_uuid[:8]
+            node_map.get(edge.source_node_uuid, NodeInfo('', '', [], '', {})).name or edge.source_node_uuid[:8]
+            node_map.get(edge.target_node_uuid, NodeInfo('', '', [], '', {})).name or edge.target_node_uuid[:8]
             
             # Ob abgelaufen/ungültig
             is_historical = edge.is_expired or edge.is_invalid

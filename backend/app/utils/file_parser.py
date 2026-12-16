@@ -3,9 +3,8 @@ Dateiparser-Tool
 Unterstützt Textextraktion aus PDF-, Markdown- und TXT-Dateien
 """
 
-import os
 from pathlib import Path
-from typing import List, Optional
+from typing import List
 
 
 def _read_text_with_fallback(file_path: str) -> str:
@@ -98,8 +97,8 @@ class FileParser:
         """Text aus PDF extrahieren"""
         try:
             import fitz  # PyMuPDF
-        except ImportError:
-            raise ImportError("需要安装PyMuPDF: pip install PyMuPDF")
+        except ImportError as err:
+            raise ImportError("需要安装PyMuPDF: pip install PyMuPDF") from err
         
         text_parts = []
         with fitz.open(file_path) as doc:

@@ -3,18 +3,14 @@ Zep-Graph-Speicher-Update-Service
 Aktualisiert Agent-Aktivitäten aus der Simulation dynamisch in den Zep-Graphen
 """
 
-import os
 import time
 import threading
-import json
-from typing import Dict, Any, List, Optional, Callable
+from typing import Dict, Any, List, Optional
 from dataclasses import dataclass
 from datetime import datetime
 from queue import Queue, Empty
 
-from zep_cloud.client import Zep
 
-from ..config import Config
 from .memory.factory import MemoryFactory
 from ..utils.logger import get_logger
 

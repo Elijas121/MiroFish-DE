@@ -8,6 +8,28 @@ Elegante universelle Schwarm-Intelligenz-Engine – Alles vorhersagen
 </br>
 <em>A Simple and Universal Swarm Intelligence Engine, Predicting Anything</em>
 
+## ✅ Code-Prüfung in diesem Fork
+
+Jeder Push auf `backend/` läuft durch drei Prüfungen ([Workflow](.github/workflows/python-checks.yml)):
+
+| Prüfung | Werkzeug | Regel |
+|---|---|---|
+| Statische Code-Analyse | Ruff | Fehlerklassen von pyflakes, pycodestyle (E4/E7/E9) und bugbear; Konfiguration in `backend/pyproject.toml` |
+| Sicherheitsscan | Bandit | Bricht ab ab Schweregrad „medium“ |
+| Abhängigkeiten | pip-audit | Bricht bei jeder bekannten Lücke ab, außer den in [`backend/pip-audit-ignore.txt`](backend/pip-audit-ignore.txt) begründeten |
+
+Ausgangslage beim Einrichten: 147 Ruff-Funde, 1 Bandit-Fund (Server lauschte standardmäßig auf allen Netzwerkschnittstellen) und 453 bekannte Lücken in 30 Paketen. Behoben bis auf 86 Lücken in 5 Paketen, die camel-oasis über feste Versionsangaben blockiert (auch in der neuesten Version 0.2.6).
+
+Lokal:
+
+```bash
+cd backend
+uvx ruff check .
+uvx --from "bandit[toml]" bandit -c pyproject.toml -r app scripts run.py --severity-level medium
+uv export --frozen --no-dev --no-hashes --no-emit-project -o /tmp/req.txt && \
+  uvx pip-audit -r /tmp/req.txt --no-deps --disable-pip $(grep -vE '^\s*(#|$)' pip-audit-ignore.txt | awk '{printf "--ignore-vuln %s ", $1}')
+```
+
 ## 🚀 Neuigkeiten & Aktuelle Updates (April 2026)
 
 MiroFish wurde massiv erweitert, um flexibler und benutzerfreundlicher zu sein:

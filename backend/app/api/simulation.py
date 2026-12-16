@@ -12,7 +12,7 @@ from ..config import Config
 from ..services.zep_entity_reader import ZepEntityReader
 from ..services.oasis_profile_generator import OasisProfileGenerator
 from ..services.simulation_manager import SimulationManager, SimulationStatus
-from ..services.simulation_runner import SimulationRunner, RunnerStatus
+from ..services.simulation_runner import SimulationRunner
 from ..utils.logger import get_logger
 from ..models.project import ProjectManager
 
@@ -311,7 +311,6 @@ def _check_simulation_prepared(simulation_id: str) -> tuple:
         if status in prepared_statuses and config_generated:
             # Dateistatistiken abrufen
             profiles_file = os.path.join(simulation_dir, "reddit_profiles.json")
-            config_file = os.path.join(simulation_dir, "simulation_config.json")
             
             profiles_count = 0
             if os.path.exists(profiles_file):
@@ -397,9 +396,7 @@ def prepare_simulation():
         }
     """
     import threading
-    import os
     from ..models.task import TaskManager, TaskStatus
-    from ..config import Config
     
     try:
         data = request.get_json() or {}
@@ -823,7 +820,6 @@ def _get_report_id_for_simulation(simulation_id: str) -> str:
         report_id oder None
     """
     import json
-    from datetime import datetime
     
     # Reports-Verzeichnispfad: backend/uploads/reports
     # __file__ ist app/api/simulation.py, zwei Ebenen hoch zu backend/
@@ -962,7 +958,7 @@ def get_simulation_history():
             try:
                 created_date = sim_dict.get("created_at", "")[:10]
                 sim_dict["created_date"] = created_date
-            except:
+            except Exception:
                 sim_dict["created_date"] = ""
             
             enriched_simulations.append(sim_dict)
@@ -1269,7 +1265,7 @@ def get_simulation_config(simulation_id: str):
         if not config:
             return jsonify({
                 "success": False,
-                "error": f"Simulationskonfiguration nicht vorhanden, bitte zuerst /prepare aufrufen"
+                "error": "Simulationskonfiguration nicht vorhanden, bitte zuerst /prepare aufrufen"
             }), 404
         
         return jsonify({
@@ -1554,7 +1550,7 @@ def start_simulation():
                         else:
                             return jsonify({
                                 "success": False,
-                                "error": f"Simulation läuft gerade, bitte zuerst /stop aufrufen, oder force=true für erzwungenen Neustart verwenden"
+                                "error": "Simulation läuft gerade, bitte zuerst /stop aufrufen, oder force=true für erzwungenen Neustart verwenden"
                             }), 400
 
                 # Bei erzwungenem Modus Ausführungslogs bereinigen

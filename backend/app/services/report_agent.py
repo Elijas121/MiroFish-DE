@@ -11,10 +11,9 @@ Features:
 
 import os
 import json
-import time
 import re
 from typing import Dict, Any, List, Optional, Callable
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from datetime import datetime
 from enum import Enum
 
@@ -22,11 +21,7 @@ from ..config import Config
 from ..utils.llm_client import LLMClient, make_report_llm
 from ..utils.logger import get_logger
 from .zep_tools import (
-    ZepToolsService, 
-    SearchResult, 
-    InsightForgeResult, 
-    PanoramaResult,
-    InterviewResult
+    ZepToolsService
 )
 
 logger = get_logger('mirofish.report_agent')
@@ -1518,7 +1513,7 @@ class ReportAgent:
         # Check if LLM returns None during forced completion
         if response is None:
             logger.error(f"Kapitel {section.title} LLM gibt None beim erzwungenen Abschluss zurück, verwende Standardfehlermeldung")
-            final_answer = f"(Dieses Kapitel wurde nicht generiert: LLM gibt leere Antwort zurück, bitte versuchen Sie es später erneut)"
+            final_answer = "(Dieses Kapitel wurde nicht generiert: LLM gibt leere Antwort zurück, bitte versuchen Sie es später erneut)"
         elif "Final Answer:" in response:
             final_answer = response.split("Final Answer:")[-1].strip()
         else:
@@ -1663,7 +1658,7 @@ class ReportAgent:
                     section=section,
                     outline=outline,
                     previous_sections=generated_sections,
-                    progress_callback=lambda stage, prog, msg:
+                    progress_callback=lambda stage, prog, msg, base_progress=base_progress:
                         progress_callback(
                             stage, 
                             base_progress + int(prog * 0.7 / total_sections),
@@ -1829,7 +1824,7 @@ class ReportAgent:
         tool_calls_made = []
         max_iterations = 2  # Reduce iterations
         
-        for iteration in range(max_iterations):
+        for _iteration in range(max_iterations):
             response = self.llm.chat(
                 messages=messages,
                 temperature=0.5
@@ -2136,7 +2131,7 @@ class ReportManager:
             heading_match = re.match(r'^(#{1,6})\s+(.+)$', stripped)
 
             if heading_match:
-                level = len(heading_match.group(1))
+                len(heading_match.group(1))
                 title_text = heading_match.group(2).strip()
 
                 # Check for duplicate title within first 5 lines
@@ -2234,11 +2229,11 @@ class ReportManager:
     @classmethod
     def assemble_full_report(cls, report_id: str, outline: ReportOutline) -> str:
         """Assemble complete report from saved section files"""
-        folder = cls._get_report_folder(report_id)
+        cls._get_report_folder(report_id)
 
         md_content = f"# {outline.title}\n\n"
         md_content += f"> {outline.summary}\n\n"
-        md_content += f"---\n\n"
+        md_content += "---\n\n"
 
         sections = cls.get_generated_sections(report_id)
         for section_info in sections:

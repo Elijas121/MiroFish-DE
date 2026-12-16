@@ -3,19 +3,16 @@ Graph-Aufbau-Dienst
 Schnittstelle 2: Verwendung der Zep API zum Aufbau eines Standalone Graph
 """
 
-import os
 import uuid
 import time
 import threading
 from typing import Dict, Any, List, Optional, Callable
 from dataclasses import dataclass
 
-from zep_cloud.client import Zep
-from zep_cloud import EpisodeData, EntityEdgeSourceTarget
+from zep_cloud import EntityEdgeSourceTarget
 
 from ..config import Config
 from ..models.task import TaskManager, TaskStatus
-from ..utils.zep_paging import fetch_all_nodes, fetch_all_edges
 from .text_processor import TextProcessor
 from .memory.factory import MemoryFactory
 from ..utils.logger import get_logger
@@ -208,7 +205,6 @@ class GraphBuilderService:
         from typing import Optional
         from pydantic import Field
         from zep_cloud.external_clients.ontology import EntityModel, EntityText, EdgeModel
-        from zep_cloud import EntityEdgeSourceTarget
         
         # Pydantic v2 Warnung über Field(default=None) unterdrücken
         warnings.filterwarnings('ignore', category=UserWarning, module='pydantic')

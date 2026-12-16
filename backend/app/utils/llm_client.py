@@ -99,7 +99,7 @@ class LLMClient:
             return content
         except Exception as e:
             # Detaillierte Fehlermeldung für Debugging
-            raise Exception(f"LLM-Anfrage fehlgeschlagen (Provider: {self.provider}, URL: {self.base_url}, Modell: {self.model}): {str(e)}")
+            raise Exception(f"LLM-Anfrage fehlgeschlagen (Provider: {self.provider}, URL: {self.base_url}, Modell: {self.model}): {str(e)}") from e
     
     def chat_json(
         self,
@@ -132,8 +132,8 @@ class LLMClient:
 
         try:
             return json.loads(cleaned_response)
-        except json.JSONDecodeError:
-            raise ValueError(f"Ungültiges JSON-Format von LLM zurückgegeben: {cleaned_response}")
+        except json.JSONDecodeError as err:
+            raise ValueError(f"Ungültiges JSON-Format von LLM zurückgegeben: {cleaned_response}") from err
     
     def test_connection(self) -> Dict[str, Any]:
         """

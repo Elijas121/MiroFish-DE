@@ -1,0 +1,35 @@
+name: Python checks
+
+on:
+  push:
+    paths: ["backend/**", ".github/workflows/python-checks.yml"]
+  pull_request:
+    paths: ["backend/**", ".github/workflows/python-checks.yml"]
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: backend
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Lint (Ruff)
+        run: pipx run ruff==0.17.7 check .
+
+      - name: Security scan (Bandit, medium severity and up)
+        run: pipx run "bandit[toml]==1.9.4" -c pyproject.toml -r app scripts run.py --severity-level medium
+
+      - name: Dependency audit (pip-audit)
+        run: |
+          pipx run uv export --frozen --no-dev --no-hashes --no-emit-project -o "$RUNNER_TEMP/requirements.txt"
+          ignores=$(grep -vE '^\s*(#|$)' pip-audit-ignore.txt | awk '{printf "--ignore-vuln %s ", $1}')
+          pipx run pip-audit==2.10.1 -r "$RUNNER_TEMP/requirements.txt" --no-deps --disable-pip --progress-spinner off $ignores

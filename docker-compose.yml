@@ -6,6 +6,8 @@ services:
     container_name: mirofish
     env_file:
       - .env
+    environment:
+      - FLASK_HOST=0.0.0.0
     ports:
       - "3000:3000"
       - "5001:5001"

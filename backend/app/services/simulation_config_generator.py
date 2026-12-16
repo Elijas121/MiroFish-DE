@@ -20,7 +20,7 @@ from openai import OpenAI
 
 from ..config import Config
 from ..utils.logger import get_logger
-from .zep_entity_reader import EntityNode, ZepEntityReader
+from .zep_entity_reader import EntityNode
 
 logger = get_logger('mirofish.simulation_config')
 
@@ -433,7 +433,6 @@ class SimulationConfigGenerator:
     
     def _call_llm_with_retry(self, prompt: str, system_prompt: str) -> Dict[str, Any]:
         """LLM-Aufruf mit Retry, enthält JSON-Reparatur-Logik"""
-        import re
         
         max_attempts = 3
         last_error = None
@@ -521,13 +520,13 @@ class SimulationConfigGenerator:
             
             try:
                 return json.loads(json_str)
-            except:
+            except Exception:
                 # Versuche alle Steuerzeichen zu entfernen
                 json_str = re.sub(r'[\x00-\x1f\x7f-\x9f]', ' ', json_str)
                 json_str = re.sub(r'\s+', ' ', json_str)
                 try:
                     return json.loads(json_str)
-                except:
+                except Exception:
                     pass
         
         return None
@@ -651,7 +650,7 @@ Feldbeschreibungen:
         """Generiert Ereigniskonfiguration"""
         
         # Hole verfügbare Entitätstypenliste als Referenz für LLM
-        entity_types_available = list(set(
+        list(set(
             e.get_entity_type() or "Unknown" for e in entities
         ))
         

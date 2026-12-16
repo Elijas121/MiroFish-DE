@@ -1,0 +1,70 @@
+# Known vulnerabilities pip-audit is told to ignore.
+# Every entry is blocked by an exact pin in camel-oasis (also in its latest release 0.2.6),
+# the simulation engine MiroFish is built on. Anything not listed here fails CI.
+# Review when camel-oasis releases new pins: remove the entries the upgrade fixes.
+
+PYSEC-2026-2249  # pillow 10.3.0: camel-oasis==0.2.5 pins pillow==10.3.0
+PYSEC-2026-2250  # pillow 10.3.0: camel-oasis==0.2.5 pins pillow==10.3.0
+PYSEC-2026-165  # pillow 10.3.0: camel-oasis==0.2.5 pins pillow==10.3.0
+PYSEC-2026-2874  # pillow 10.3.0: camel-oasis==0.2.5 pins pillow==10.3.0
+PYSEC-2026-2252  # pillow 10.3.0: camel-oasis==0.2.5 pins pillow==10.3.0
+PYSEC-2026-2253  # pillow 10.3.0: camel-oasis==0.2.5 pins pillow==10.3.0
+PYSEC-2026-2255  # pillow 10.3.0: camel-oasis==0.2.5 pins pillow==10.3.0
+PYSEC-2026-2257  # pillow 10.3.0: camel-oasis==0.2.5 pins pillow==10.3.0
+PYSEC-2026-2256  # pillow 10.3.0: camel-oasis==0.2.5 pins pillow==10.3.0
+PYSEC-2026-2254  # pillow 10.3.0: camel-oasis==0.2.5 pins pillow==10.3.0
+PYSEC-2026-3453  # pillow 10.3.0: camel-oasis==0.2.5 pins pillow==10.3.0
+PYSEC-2026-3451  # pillow 10.3.0: camel-oasis==0.2.5 pins pillow==10.3.0
+PYSEC-2026-3493  # pillow 10.3.0: camel-oasis==0.2.5 pins pillow==10.3.0
+PYSEC-2026-3454  # pillow 10.3.0: camel-oasis==0.2.5 pins pillow==10.3.0
+PYSEC-2026-3494  # pillow 10.3.0: camel-oasis==0.2.5 pins pillow==10.3.0
+PYSEC-2026-3495  # pillow 10.3.0: camel-oasis==0.2.5 pins pillow==10.3.0
+PYSEC-2026-3496  # pillow 10.3.0: camel-oasis==0.2.5 pins pillow==10.3.0
+PYSEC-2026-4327  # pillow 10.3.0: camel-oasis==0.2.5 pins pillow==10.3.0
+PYSEC-2026-4326  # pillow 10.3.0: camel-oasis==0.2.5 pins pillow==10.3.0
+PYSEC-2026-4340  # pillow 10.3.0: camel-oasis==0.2.5 pins pillow==10.3.0
+PYSEC-2026-4343  # pillow 10.3.0: camel-oasis==0.2.5 pins pillow==10.3.0
+PYSEC-2026-4334  # pillow 10.3.0: camel-oasis==0.2.5 pins pillow==10.3.0
+PYSEC-2026-4337  # pillow 10.3.0: camel-oasis==0.2.5 pins pillow==10.3.0
+PYSEC-2026-4341  # pillow 10.3.0: camel-oasis==0.2.5 pins pillow==10.3.0
+PYSEC-2026-4330  # pillow 10.3.0: camel-oasis==0.2.5 pins pillow==10.3.0
+PYSEC-2026-4338  # pillow 10.3.0: camel-oasis==0.2.5 pins pillow==10.3.0
+PYSEC-2026-4335  # pillow 10.3.0: camel-oasis==0.2.5 pins pillow==10.3.0
+PYSEC-2026-4331  # pillow 10.3.0: camel-oasis==0.2.5 pins pillow==10.3.0
+PYSEC-2026-4332  # pillow 10.3.0: camel-oasis==0.2.5 pins pillow==10.3.0
+PYSEC-2026-4329  # pillow 10.3.0: camel-oasis==0.2.5 pins pillow==10.3.0
+PYSEC-2026-4363  # pillow 10.3.0: camel-oasis==0.2.5 pins pillow==10.3.0
+CVE-2026-112895  # pillow 10.3.0: camel-oasis==0.2.5 pins pillow==10.3.0
+CVE-2026-112400  # pillow 10.3.0: camel-oasis==0.2.5 pins pillow==10.3.0
+CVE-2026-112897  # pillow 10.3.0: camel-oasis==0.2.5 pins pillow==10.3.0
+CVE-2026-112395  # pillow 10.3.0: camel-oasis==0.2.5 pins pillow==10.3.0
+CVE-2026-112404  # pillow 10.3.0: camel-oasis==0.2.5 pins pillow==10.3.0
+CVE-2026-112899  # pillow 10.3.0: camel-oasis==0.2.5 pins pillow==10.3.0
+CVE-2026-112900  # pillow 10.3.0: camel-oasis==0.2.5 pins pillow==10.3.0
+CVE-2026-112893  # pillow 10.3.0: camel-oasis==0.2.5 pins pillow==10.3.0
+CVE-2026-112891  # pillow 10.3.0: camel-oasis==0.2.5 pins pillow==10.3.0
+CVE-2026-112390  # pillow 10.3.0: camel-oasis==0.2.5 pins pillow==10.3.0
+CVE-2026-112401  # pillow 10.3.0: camel-oasis==0.2.5 pins pillow==10.3.0
+CVE-2026-112391  # pillow 10.3.0: camel-oasis==0.2.5 pins pillow==10.3.0
+CVE-2026-112894  # pillow 10.3.0: camel-oasis==0.2.5 pins pillow==10.3.0
+CVE-2026-112406  # pillow 10.3.0: camel-oasis==0.2.5 pins pillow==10.3.0
+CVE-2026-112399  # pillow 10.3.0: camel-oasis==0.2.5 pins pillow==10.3.0
+CVE-2026-112892  # pillow 10.3.0: camel-oasis==0.2.5 pins pillow==10.3.0
+CVE-2026-112393  # pillow 10.3.0: camel-oasis==0.2.5 pins pillow==10.3.0
+CVE-2026-96638  # pillow 10.3.0: camel-oasis==0.2.5 pins pillow==10.3.0
+CVE-2026-96640  # pillow 10.3.0: camel-oasis==0.2.5 pins pillow==10.3.0
+CVE-2026-96778  # pillow 10.3.0: camel-oasis==0.2.5 pins pillow==10.3.0
+CVE-2026-128067  # pillow 10.3.0: camel-oasis==0.2.5 pins pillow==10.3.0
+CVE-2026-128066  # pillow 10.3.0: camel-oasis==0.2.5 pins pillow==10.3.0
+PYSEC-2026-1845  # pytest 8.2.0: camel-oasis==0.2.5 pins pytest==8.2.0
+PYSEC-2026-4164  # sentence-transformers 3.0.0: camel-oasis==0.2.5 pins sentence-transformers==3.0.0
+PYSEC-2025-217  # transformers 4.57.6: held back by sentence-transformers==3.0.0 (camel-oasis pin)
+PYSEC-2026-2288  # transformers 4.57.6: held back by sentence-transformers==3.0.0 (camel-oasis pin)
+PYSEC-2026-2289  # transformers 4.57.6: held back by sentence-transformers==3.0.0 (camel-oasis pin)
+PYSEC-2026-2290  # transformers 4.57.6: held back by sentence-transformers==3.0.0 (camel-oasis pin)
+PYSEC-2026-3929  # transformers 4.57.6: held back by sentence-transformers==3.0.0 (camel-oasis pin)
+PYSEC-2026-4174  # transformers 4.57.6: held back by sentence-transformers==3.0.0 (camel-oasis pin)
+PYSEC-2026-1993  # unstructured 0.13.7: camel-oasis==0.2.5 pins unstructured==0.13.7
+PYSEC-2026-3930  # unstructured 0.13.7: camel-oasis==0.2.5 pins unstructured==0.13.7
+CVE-2025-64712  # unstructured 0.13.7: camel-oasis==0.2.5 pins unstructured==0.13.7
+CVE-2026-104250  # unstructured 0.13.7: camel-oasis==0.2.5 pins unstructured==0.13.7
